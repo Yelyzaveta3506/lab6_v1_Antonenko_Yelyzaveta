@@ -1,232 +1,79 @@
+/* Стилі сторінки частиномовного аналізу (ЛР №6 HMI) у зеленій гамі */
+
 :root {
-    /* Основна зелена палітра та типографіка сторінки */
-    color-scheme: light;
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    color: #182b24;
-    background: #eef4f0;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-
-    --ink: #182b24;
-    --muted: #5c7369;
-    --green: #1b6b50;
-    --green-hover: #13523d;
-    --green-soft: #e3f1ea;
-    --green-border: #b8d8c8;
-    --line: #d4e3da;
-    --surface: rgba(255, 255, 255, 0.96);
+    --green-900: #14532d;
+    --green-700: #15803d;
+    --green-600: #16a34a;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --border: #bbf7d0;
 }
 
-/* Єдина модель розрахунку розмірів для всіх елементів */
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
-/* М'який ботанічний фон сторінки з декоративними світлими акцентами */
 body {
-    min-height: 100vh;
     margin: 0;
-    padding: 1.5rem 1.25rem;
-    background:
-        radial-gradient(ellipse at 8% 4%, rgba(163, 212, 185, 0.45), transparent 36rem),
-        radial-gradient(ellipse at 92% 94%, rgba(189, 224, 200, 0.5), transparent 32rem),
-        #eef4f0;
-    line-height: 1.6;
+    min-height: 100vh;
+    font-family: system-ui, sans-serif;
+    color: var(--green-900);
+    background: linear-gradient(160deg, var(--green-100), #ecfccb);
 }
 
-/* Центрована картка з оптимальною шириною для читання */
+/* Основна «картка» з вмістом */
 main {
-    width: 100%;
-    max-width: 920px;
-    min-height: calc(100vh - 3rem);
-    margin: 0 auto;
-    padding: clamp(1.75rem, 5vw, 3.25rem);
-    border: 1px solid rgba(205, 224, 213, 0.95);
-    border-radius: 24px;
-    background: var(--surface);
-    box-shadow: 
-        0 24px 64px rgba(20, 56, 42, 0.08),
-        0 4px 12px rgba(20, 56, 42, 0.04);
+    max-width: 720px;
+    margin: 2rem auto;
+    padding: 1.5rem 1.5rem 2rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px rgba(21, 128, 61, 0.15);
 }
 
-/* Заголовок у газетному стилі та градієнтне зелене підкреслення */
-h1 {
-    margin: 0 0 0.5rem;
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.8rem, 4.5vw, 2.45rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-}
+h1 { margin-top: 0; font-size: 1.5rem; color: var(--green-700); }
+#status, #note { color: #4d7c5f; font-size: 0.9rem; }
 
-h1::after {
-    display: block;
-    width: 4rem;
-    height: 4px;
-    margin-top: 0.9rem;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--green), #68b393);
-    content: "";
-}
-
-/* Рядок статусу моделі */
-#status {
-    display: inline-block;
-    margin: 1rem 0 1.6rem;
-    padding: 0.35rem 0.85rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: #f5faf7;
-    color: var(--muted);
-    font-size: 0.88rem;
-    font-weight: 500;
-}
-
-#changes {
-    margin: 1rem 0 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-/* Підпис і поле для введення тексту */
-label {
-    display: block;
-    margin-bottom: 0.55rem;
-    color: #264237;
-    font-size: 0.95rem;
-    font-weight: 600;
-}
+label { font-weight: 600; }
 
 textarea {
-    display: block;
     width: 100%;
-    min-height: 8.5rem;
-    resize: vertical;
-    padding: 1rem 1.15rem;
-    border: 1.5px solid #c5dad0;
-    border-radius: 14px;
-    outline: none;
-    background: #fafcfb;
-    color: var(--ink);
+    box-sizing: border-box;
+    padding: 0.6rem;
+    margin: 0.4rem 0 1rem;
     font: inherit;
-    font-size: 1rem;
-    line-height: 1.65;
-    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    border: 2px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--green-50);
 }
+textarea:focus { outline: none; border-color: var(--green-600); background: #fff; }
 
-textarea::placeholder {
-    color: #8ca197;
-}
-
-textarea:hover {
-    border-color: #9dc2b0;
-}
-
-textarea:focus {
-    border-color: var(--green);
-    background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(27, 107, 80, 0.14);
-}
-
-/* Основна зелена кнопка дії */
 button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 48px;
-    margin: 1.15rem 0 1.4rem;
-    padding: 0.75rem 1.5rem;
+    padding: 0.55rem 1.2rem;
     border: 0;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--green), #228060);
-    box-shadow: 0 6px 16px rgba(27, 107, 80, 0.22);
-    color: #ffffff;
+    border-radius: 0.5rem;
+    background: var(--green-600);
+    color: #fff;
     font: inherit;
-    font-weight: 600;
-    letter-spacing: 0.01em;
     cursor: pointer;
-    transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+    transition: background 0.2s;
 }
+button:hover:not(:disabled) { background: var(--green-700); }
+button:disabled { opacity: 0.5; cursor: default; }
 
-button:not(:disabled):hover {
-    transform: translateY(-1px);
-    filter: brightness(1.05);
-    box-shadow: 0 9px 22px rgba(27, 107, 80, 0.28);
+/* Таблиця результатів */
+table {
+    width: 100%;
+    margin-top: 1.2rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
 }
+th, td { padding: 0.45rem 0.7rem; text-align: left; }
+th { background: var(--green-700); color: #fff; }
+tbody tr:nth-child(even) { background: var(--green-50); }
+tbody tr:hover { background: var(--green-100); }
 
-button:not(:disabled):active {
-    transform: translateY(0);
-    box-shadow: 0 4px 10px rgba(27, 107, 80, 0.2);
-}
+/* Тег Brown — моноширинним шрифтом */
+td:nth-child(2) { font-family: ui-monospace, monospace; font-weight: 600; color: var(--green-700); }
 
-button:focus-visible {
-    outline: 3px solid rgba(27, 107, 80, 0.45);
-    outline-offset: 3px;
-}
-
-button:disabled {
-    background: #a5bab0;
-    box-shadow: none;
-    cursor: not-allowed;
-}
-
-/* Блок результату частиномовного аналізу */
-#result {
-    min-height: 5rem;
-    padding: 1.15rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #f6faf7;
-    color: #1f352c;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.08rem;
-    line-height: 1.9;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-#result:empty::before {
-    content: "Тут з'явиться розбір частин мови...";
-    color: #93a89e;
-    font-family: "Segoe UI", system-ui, sans-serif;
-    font-size: 0.95rem;
-    font-style: italic;
-}
-
-/* Виділені слова або теги частин мови */
-mark, .tag {
-    padding: 0.12em 0.36em;
-    border: 1px solid var(--green-border);
-    border-radius: 6px;
-    background: var(--green-soft);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    color: #144d38;
-    font-weight: 600;
-}
-
-/* Адаптація під мобільні екрани */
-@media (max-width: 540px) {
-    body {
-        padding: 0.85rem 0.65rem;
-    }
-
-    main {
-        min-height: calc(100vh - 1.7rem);
-        padding: 1.35rem 1.1rem;
-        border-radius: 18px;
-    }
-
-    button {
-        width: 100%;
-    }
-
-    #result {
-        font-size: 1rem;
-    }
-}
+/* Слова, яких немає у словнику: тег визначено за формою слова */
+.unk td:first-child { color: #a16207; font-style: italic; }
