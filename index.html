@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Частиномовний аналіз | Лабораторна робота №6 (HMI)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Частиномовний аналіз (HMM + Вітербі)</h1>
+        <p id="status">Завантаження моделі...</p>
+
+        <!-- Поле для введення англійського тексту (корпус Brown, новини) -->
+        <label for="textInput">Введіть англійський текст:</label>
+        <textarea id="textInput" rows="4"
+            placeholder="Наприклад: The region's water reserves will be closely monitored."></textarea>
+
+        <button id="tagBtn" disabled>Визначити частини мови</button>
+
+        <!-- Результат: таблиця «слово — тег — частина мови» -->
+        <table id="result" hidden>
+            <thead><tr><th>Слово</th><th>Тег Brown</th><th>Частина мови</th></tr></thead>
+            <tbody></tbody>
+        </table>
+        <p id="note"></p>
+    </main>
+
+    <script src="code.js"></script>
+</body>
+</html>
